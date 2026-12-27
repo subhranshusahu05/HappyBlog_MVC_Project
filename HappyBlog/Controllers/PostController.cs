@@ -173,25 +173,81 @@ namespace HappyBlog.Controllers
             return View(post);
         }
 
-
+      
         [Authorize]
-        public JsonResult AddComment([FromBody] Comment comment)
+        public async Task<IActionResult> AddComment([FromBody] Comment comment)
         {
-            comment.CommentDate = DateTime.Now;
-            _context.Comments.Add(comment);
-            _context.SaveChanges();
-
-            return Json
-            (new
+            //step 1: validate the comment
+            if (comment ==null || string.IsNullOrWhiteSpace(comment.Content))
             {
-                username = comment.UserName,
-                commentDate = comment.CommentDate.ToString("MMMM dd ,yyyy"),
-                Content = comment.Content
-
+                return BadRequest("Comment content cannot be empty.");
             }
 
-            );
+            //step 2: check weather the post exists
+
+            var postExist = await _context.Posts.AnyAsync(p => p.Id == comment.PostId);
+
+            if (!postExist)
+            {
+                return NotFound("Post Not Found");
+            }
+
+            //Step 3: get the logged-in user name
+
+            var userName = User.Identity?.Name;
+
+            //step 4: create  a new comment
+
+            var newComment = new Comment
+            {
+                UserName = userName!,
+                CommentDate = DateTime.Now,
+                Content = comment.Content,
+                PostId = comment.PostId
+            };
+
+            //step 5: save the comment to database
+            await _context.Comments.AddAsync(newComment);
+            await _context.SaveChangesAsync();
+
+
+            //step 6: return response to javascript
+
+            return Json(new  
+            {
+                username = newComment.UserName,
+                commentDate = newComment.CommentDate.ToString("MMMM dd, yyyy"),
+                content = newComment.Content
+            });
+
+
         }
+
+
+
+        //public JsonResult AddComment([FromBody] Comment comment)
+        //{
+
+
+
+
+
+
+        //    comment.CommentDate = DateTime.Now;
+        //    _context.Comments.Add(comment);
+        //    _context.SaveChanges();
+
+        //    return Json
+        //    (new
+        //    {
+        //        username = comment.UserName,
+        //        commentDate = comment.CommentDate.ToString("MMMM dd ,yyyy"),
+        //        Content = comment.Content
+
+        //    }
+
+        //    );
+        //}
 
 
 

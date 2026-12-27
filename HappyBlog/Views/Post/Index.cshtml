@@ -26,8 +26,11 @@
 @if (User.IsInRole("Admin"))
 {
 
-    <div class="text-end my-2">
+    <div class="text-end my-2 d-flex justify-content-between">
         <a class="btn btn-primary my-2" asp-action="Create" asp-controller="Post">Create New Post</a>
+
+        <a class="btn btn-primary my-2" asp-action="Index" asp-controller="Category">Manage Categories</a>
+       
     </div>
 }
 

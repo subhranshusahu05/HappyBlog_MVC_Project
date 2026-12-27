@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 
 namespace HappyBlog.Models
 {
@@ -15,7 +16,8 @@ namespace HappyBlog.Models
         public string? Description { get; set; }
 
 
-        public ICollection<Post> Posts { get; set; }
+        [ValidateNever]
+        public ICollection<Post> Posts { get; set; } = new List<Post>();
 
     }
 }

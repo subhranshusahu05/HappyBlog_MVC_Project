@@ -24,6 +24,10 @@ namespace HappyBlog.Models
         [Required(ErrorMessage = "Content is required")]
         public string Content { get; set; }
 
+
+
+
+
         [ForeignKey("Post")]
 
         public int  PostId { get; set; }

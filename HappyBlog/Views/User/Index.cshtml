@@ -1,0 +1,96 @@
+﻿@model IEnumerable<HappyBlog.Controllers.UserRoleViewModel>
+@{
+    ViewData["Title"] = "Manage Users";
+}
+<div class="container mt-4">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+    <h2 class="mb-4">Manage Users</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Email</th>
+                        <th>Current Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>@user.Email</td>
+
+                            <td>
+                                @if (user.Roles.Contains("Admin"))
+                                {
+                                    <span class="badge bg-success">Admin</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-primary">User</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (user.Roles.Contains("Admin"))
+                                {
+                                    <form asp-action="DemoteToUser"
+                                          asp-controller="User"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@user.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm">
+                                            Demote to User
+                                        </button>
+
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="PromoteToAdmin"
+                                          asp-controller="User"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@user.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-success btn-sm">
+                                            Make Admin
+                                        </button>
+
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
