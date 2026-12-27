@@ -1,121 +1,144 @@
 # 📝 HappyBlog — ASP.NET Core MVC Blog Application
 
-HappyBlog is a full-stack blogging web application built with **ASP.NET Core MVC**, **Entity Framework Core (Code First)**, and **MS SQL Server**. It lets visitors browse and comment on posts, and lets administrators create, edit, and manage blog posts, categories, and images — all secured with ASP.NET Identity.
+HappyBlog is a full-stack blogging web application built using **ASP.NET Core MVC (.NET 9)**, **Entity Framework Core (Code First)**, and **Microsoft SQL Server**.
 
-This project was built as part of a **Full Stack Developer Internship at Qralink Technologies Pvt. Ltd.**
+The application allows users to browse blog posts, explore categories, and participate in discussions through comments. Administrators have access to dedicated management features for blog posts, categories, and user roles.
+
+The project follows a clean MVC architecture and uses **ASP.NET Core Identity** for authentication and role-based authorization.
+
+This project was initially developed as part of a **Full Stack Developer Internship at Qralink Technologies Pvt. Ltd.** and has since been enhanced with additional features.
 
 ---
 
 ## ✨ Features
 
-- 🔐 **User Authentication** — Register, log in, and log out using ASP.NET Identity
-- 📰 **Blog Post Management** — Full CRUD operations for posts (create, read, update, delete)
-- 🗂️ **Categories** — Organize posts under categories (Technology, Health, Lifestyle, Education, Sports, etc.)
-- 💬 **Comments** — Visitors can comment on blog posts
-- 🖼️ **Image Uploads** — Upload and manage featured images for posts
-- 📱 **Responsive UI** — Built with Bootstrap for cross-device compatibility
-- 🏗️ **Clean MVC Architecture** — Clear separation of Controllers, Models, and Views
+### 🔐 Authentication & Authorization
+- User registration, login, and logout using ASP.NET Core Identity.
+- Secure authentication and role-based access control.
+- Separate Admin and User roles.
+- Only authorized administrators can access management functionality.
+
+### 📰 Blog Post Management
+- Create, read, update, and delete blog posts.
+- Upload and manage featured images.
+- Organize posts using categories.
+- Display post details, publishing dates, and authors.
+
+### 🗂️ Category Management
+- View all available categories.
+- Create new categories.
+- Edit category names and descriptions.
+- Delete categories when no posts are associated with them.
+- Dynamically manage categories instead of relying only on predefined categories.
+
+### 💬 Comment Management
+- Authenticated users can comment on blog posts.
+- Automatically retrieve the logged-in user's username/email.
+- No need for users to manually enter their names.
+- Display comments dynamically without refreshing the page using AJAX.
+
+### 👥 Admin User & Role Management
+- View registered users.
+- View users' current roles.
+- Promote normal users to Admin.
+- Demote Admin users to normal Users.
+- Prevent removal of the last Admin account.
+- Prevent administrators from demoting their own account.
+
+### 🎨 UI & User Experience
+- Responsive interface using Bootstrap 5.
+- Bootswatch **Brite** theme.
+- Clean navigation and category filtering.
+- Blog cards with featured images and post summaries.
+- User-friendly forms and validation messages.
+
+### 🏗️ MVC Architecture
+- Separation of concerns using Models, Views, and Controllers.
+- Entity Framework Core Code First approach.
+- ASP.NET Core Identity integration.
+- Reusable Razor layouts and partial views.
 
 ---
 
-## 🏛️ Architecture
-
-```mermaid
-flowchart TD
-
-subgraph group_web["Web experience"]
-  node_program["App startup<br/>[Program.cs]"]
-  node_home["Home routes<br/>[HomeController.cs]"]
-  node_homeviews["Home views"]
-  node_layout["Shared layout"]
-end
-
-subgraph group_content["Blog content"]
-  node_post["Post routes<br/>[PostController.cs]"]
-  node_postviews["Post views"]
-  node_postmodel["Post model<br/>[Post.cs]"]
-  node_category["Category model<br/>[Category.cs]"]
-  node_comment["Comment model<br/>[Comment.cs]"]
-end
-
-subgraph group_identity["Identity"]
-  node_auth["Auth routes<br/>[AuthController.cs]"]
-  node_authviews["Auth views"]
-  node_identityservice["ASP.NET Identity"]
-end
-
-subgraph group_storage["Persistence"]
-  node_context["EF context<br/>[AppDbContext.cs]"]
-  node_sql[("SQL Server")]
-  node_images["Image files"]
-end
-
-node_visitor(("Visitor"))
-node_admin(("Administrator"))
-
-node_visitor -->|"requests"| node_home
-node_visitor -->|"browses, comments"| node_post
-node_admin -->|"manages posts"| node_post
-node_visitor -->|"registers, signs in"| node_auth
-node_program -->|"routes requests"| node_home
-node_program -->|"routes requests"| node_post
-node_program -->|"routes requests"| node_auth
-node_program -->|"configures"| node_context
-node_program -->|"configures"| node_identityservice
-node_home -->|"loads posts"| node_context
-node_home -->|"returns view"| node_homeviews
-node_post -->|"reads, writes"| node_context
-node_post -->|"uploads, deletes"| node_images
-node_post -->|"returns view"| node_postviews
-node_post -->|"creates comment"| node_comment
-node_auth -->|"registers, authenticates"| node_identityservice
-node_auth -->|"returns view"| node_authviews
-node_context -->|"reads, writes"| node_sql
-node_post -->|"uses"| node_postmodel
-node_post -->|"loads categories"| node_category
-node_home -->|"loads posts"| node_postmodel
-node_homeviews -->|"uses layout"| node_layout
-node_postviews -->|"uses layout"| node_layout
-node_authviews -->|"uses layout"| node_layout
-```
+## 🏛️ Application Architecture
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/subhranshusahu05/happyblog_mvc_project?utm_source=readme&utm_medium=badge)
+<img width="6328" height="5316" alt="subhranshusahu05-HappyBlog_MVC_Project-diagram" src="https://github.com/user-attachments/assets/993ac248-4a18-48ce-be5d-59522c75048d" />
+[![Architecture diagram of subhranshusahu05/happyblog_mvc_project](https://gitdiagram.com/subhranshusahu05/happyblog_mvc_project/diagram.png)](https://gitdiagram.com/subhranshusahu05/happyblog_mvc_project?utm_source=readme&utm_medium=picture)
 
 ---
 
 ## 🧰 Tech Stack
 
-| Layer          | Technology                          |
-|----------------|--------------------------------------|
-| Framework      | ASP.NET Core MVC (.NET)              |
-| ORM            | Entity Framework Core (Code First)   |
-| Database       | Microsoft SQL Server                 |
-| Authentication | ASP.NET Core Identity                |
-| Frontend       | Razor Views, Bootstrap, CSS, JS      |
-| Language       | C#                                   |
+| Layer | Technology |
+|---|---|
+| Framework | ASP.NET Core MVC (.NET 9) |
+| Programming Language | C# |
+| ORM | Entity Framework Core |
+| Database | Microsoft SQL Server |
+| Authentication | ASP.NET Core Identity |
+| Authorization | Role-Based Authorization |
+| Frontend | Razor Views, HTML5, CSS3, JavaScript |
+| UI Framework | Bootstrap 5 |
+| UI Theme | Bootswatch Brite |
+| Client-Side Interaction | jQuery, AJAX |
+| Version Control | Git & GitHub |
+| IDE | Visual Studio 2022 |
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 HappyBlog/
+│
 ├── Controllers/
+│   ├── AuthController.cs
 │   ├── HomeController.cs
 │   ├── PostController.cs
-│   └── AuthController.cs
+│   ├── CategoryController.cs
+│   └── UserController.cs
+│
+├── Data/
+│   └── AppDbContext.cs
+│
+├── Helpers/
+│   └── RemoveHtmlTagHelper.cs
+│
 ├── Models/
 │   ├── Post.cs
 │   ├── Category.cs
-│   └── Comment.cs
-├── Data/
-│   └── AppDbContext.cs
+│   ├── Comment.cs
+│   └── ViewModels/
+│
 ├── Views/
+│   ├── Auth/
 │   ├── Home/
 │   ├── Post/
-│   ├── Auth/
+│   ├── Category/
+│   │   ├── Index.cshtml
+│   │   ├── Create.cshtml
+│   │   ├── Edit.cshtml
+│   │   └── Delete.cshtml
+│   │
+│   ├── User/
+│   │   └── Index.cshtml
+│   │
 │   └── Shared/
+│       ├── _Layout.cshtml
+│       ├── _Navbar.cshtml
+│       └── _ValidationScriptsPartial.cshtml
+│
+├── Migrations/
+│
 ├── wwwroot/
-│   └── images/
-└── Program.cs
+│   ├── images/
+│   ├── css/
+│   ├── js/
+│   └── lib/
+│
+├── appsettings.json
+├── Program.cs
+└── README.md
 ```
 
 ---
@@ -124,81 +147,121 @@ HappyBlog/
 
 ### Prerequisites
 
-- [.NET SDK](https://dotnet.microsoft.com/download) (6.0 or later)
-- [SQL Server](https://www.microsoft.com/sql-server) (Express or full edition)
-- Visual Studio 2022 / Visual Studio Code
+- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [Microsoft SQL Server](https://www.microsoft.com/sql-server)
+- [Visual Studio 2022](https://visualstudio.microsoft.com/) or Visual Studio Code
+- Entity Framework Core CLI tools
 
 ### Installation
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/subhranshusahu05/happyblog_mvc_project.git
-   cd happyblog_mvc_project/HappyBlog
-   ```
+**1. Clone the repository**
 
-2. **Configure the database connection**
+```bash
+git clone https://github.com/subhranshusahu05/HappyBlog_MVC_Project.git
+cd HappyBlog_MVC_Project/HappyBlog
+```
 
-   Update the connection string in `appsettings.json`:
-   ```json
-   "ConnectionStrings": {
-     "DefaultConnection": "Server=YOUR_SERVER;Database=HappyBlogDb;Trusted_Connection=True;TrustServerCertificate=True;"
-   }
-   ```
+**2. Configure the database connection**
 
-3. **Apply migrations**
-   ```bash
-   dotnet ef database update
-   ```
+Update the `DefaultConnection` value in `appsettings.json`:
 
-4. **Run the application**
-   ```bash
-   dotnet run
-   ```
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER;Database=HappyBlogDb;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
+```
 
-5. Open your browser and navigate to `https://localhost:5001` (or the port shown in the console).
+Replace `YOUR_SERVER` with your SQL Server instance.
+
+**3. Apply database migrations**
+
+```bash
+dotnet ef database update
+```
+
+**4. Run the application**
+
+```bash
+dotnet run
+```
+
+**5. Open the application**
+
+Navigate to the HTTPS URL displayed in your terminal, usually:
+
+```text
+https://localhost:xxxx
+```
+
+Register a user account or sign in with an appropriately configured administrator account to explore the application.
 
 ---
 
-## 👤 User Roles
+## 👤 User Roles & Permissions
 
-| Role          | Capabilities                                              |
-|---------------|-------------------------------------------------------------|
-| Visitor       | Browse posts, view categories, add comments                |
-| Administrator | Create, edit, delete posts; manage categories and images    |
+| Functionality | User | Admin |
+|---|:---:|:---:|
+| Register and Login | ✅ | ✅ |
+| Browse Blog Posts | ✅ | ✅ |
+| View Categories | ✅ | ✅ |
+| Add Comments | ✅ | ✅ |
+| Create Blog Posts | ❌ | ✅ |
+| Edit Blog Posts | ❌ | ✅ |
+| Delete Blog Posts | ❌ | ✅ |
+| Upload Featured Images | ❌ | ✅ |
+| Create Categories | ❌ | ✅ |
+| Edit Categories | ❌ | ✅ |
+| Delete Categories | ❌ | ✅ |
+| View Registered Users | ❌ | ✅ |
+| Promote Users to Admin | ❌ | ✅ |
+| Demote Admin to User | ❌ | ✅ |
 
 ---
 
-## 🖼️ Video  https://youtu.be/sqYiL-EYN6E
+## 🎥 Project Demonstration
 
-<img width="5585" height="5729" alt="diagram" src="https://github.com/user-attachments/assets/b6d04bb0-e63d-49de-b7aa-71d00def600b" />
-<img width="1920" height="1025" alt="01" src="https://github.com/user-attachments/assets/c93098cd-a446-42e6-a148-64874392a6ba" />
-<img width="1920" height="972" alt="02" src="https://github.com/user-attachments/assets/b5dccb2e-3332-4eae-aac2-1eec31688351" />
-<img width="1920" height="972" alt="03" src="https://github.com/user-attachments/assets/b48e98e0-0332-45b8-b745-8e0a7aa79a22" />
-<img width="1920" height="972" alt="04" src="https://github.com/user-attachments/assets/87791adc-a2d3-4f38-bcd7-ced4c8c65adc" />
-<img width="1920" height="972" alt="05" src="https://github.com/user-attachments/assets/1ce3e2c7-02e7-4aa9-9864-8cfe52ae1c16" />
-<img width="1920" height="972" alt="06" src="https://github.com/user-attachments/assets/e0e38362-ca6e-4b8d-95da-5eeacf2e36f9" />
-<img width="1920" height="972" alt="07" src="https://github.com/user-attachments/assets/2dbecc21-cdd8-4642-8640-5b1bc0b7f25d" />
+**YouTube Video:** https://youtu.be/sqYiL-EYN6E
 
+---
 
+## 🖼️ Application Screenshots
 
+### Application Interface
+<img width="4702" height="5316" alt="01" src="https://github.com/user-attachments/assets/354a717f-88c0-4e7f-a812-36ac744cbf68" />
+<img width="4702" height="5316" alt="Manage users and categories" src="https://github.com/user-attachments/assets/f9597c6c-407d-431d-b6fd-06bfd2efe14b" />
+<img width="4702" height="5316" alt="Register and Login" src="https://github.com/user-attachments/assets/46a1c877-e0fb-4d47-b01b-a273bdec1c7e" />
+<img width="4702" height="5316" alt="Second BlogPost detail and comment functionality" src="https://github.com/user-attachments/assets/bb0b1a95-8a9e-4fe3-82c2-5c8aebf0a661" />
+<img width="4702" height="5316" alt="Third Create blogpost create category" src="https://github.com/user-attachments/assets/89a1485b-f3a2-4a85-9eca-57d552aec612" />
+
+### 
 
 
 ---
 
 ## 🙏 Acknowledgment
 
-This project was developed during a **Full Stack Developer Internship** at **Qralink Technologies Pvt. Ltd.**, where I gained hands-on experience with C#, ASP.NET Core MVC, ASP.NET Core Web API, Bootstrap, and MS SQL Server.
+This project was initially developed during my **Full Stack Developer Internship at Qralink Technologies Pvt. Ltd.**
+
+During the internship, I gained practical experience working with C#, ASP.NET Core MVC, ASP.NET Core Web API, Entity Framework Core, Bootstrap, and Microsoft SQL Server.
+
+I continued enhancing HappyBlog independently to strengthen my understanding of full-stack development, authentication, authorization, CRUD operations, and application architecture.
 
 ---
 
 ## 📄 License
 
-This project is open source and available for learning purposes. Feel free to fork and build upon it.
+This project is open source and available for educational and learning purposes. Feel free to fork and build upon it.
 
 ---
 
 ## 📬 Contact
 
 **Subhranshu Sekhar Sahu**
-Electronics and Telecommunication Engineering, Parala Maharaja Engineering College (PMEC)
 
+B.Tech — Electronics & Telecommunication Engineering  
+Parala Maharaja Engineering College (PMEC)
+
+- GitHub: https://github.com/subhranshusahu05
+- LinkedIn: https://www.linkedin.com/in/iamsubhranshusahu/
